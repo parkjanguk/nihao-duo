@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>니하오 듀오 · 천재교과서 고등학교 중국어</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Sans+SC:wght@500;700;900&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Left Navigation Sidebar (Duolingo Desktop Style) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand" onclick="App.navigate('path')">
+        <img src="assets/images/cover_mascot.png" alt="천재교과서 마스코트" class="brand-mascot" />
+        <div class="brand-text">
+          <span class="brand-title">니하오 듀오</span>
+          <span class="brand-sub">천재교과서 중국어</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-view="path" onclick="App.navigate('path')">
+          <span class="nav-icon">🗺️</span>
+          <span class="nav-label">학습 코스</span>
+        </button>
+        <button class="nav-item" data-view="pronunciation" onclick="App.navigate('pronunciation')">
+          <span class="nav-icon">🎵</span>
+          <span class="nav-label">0과 발음표</span>
+        </button>
+        <button class="nav-item" data-view="vocab" onclick="App.navigate('vocab')">
+          <span class="nav-icon">🃏</span>
+          <span class="nav-label">단어장</span>
+        </button>
+        <button class="nav-item" data-view="speech" onclick="App.navigate('speech')">
+          <span class="nav-icon">🎙️</span>
+          <span class="nav-label">발음 스튜디오</span>
+        </button>
+        <button class="nav-item" data-view="workbook" onclick="App.navigate('workbook')">
+          <span class="nav-icon">✍️</span>
+          <span class="nav-label">쓰기 워크북</span>
+        </button>
+        <button class="nav-item" data-view="portfolio" onclick="App.navigate('portfolio')">
+          <span class="nav-icon">📒</span>
+          <span class="nav-label">오답 &amp; 한마디</span>
+        </button>
+        <div class="nav-divider"></div>
+        <button class="nav-item nav-teacher" data-view="teacher" onclick="App.navigate('teacher')">
+          <span class="nav-icon">👩‍🏫</span>
+          <span class="nav-label">교사 대시보드</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="student-chip" onclick="App.openProfileModal()">
+          <div class="student-avatar" id="sidebarAvatar">학</div>
+          <div class="student-meta">
+            <div class="student-name" id="sidebarStudentName">학생 로그인</div>
+            <div class="student-class" id="sidebarStudentClass">학번·이름 설정</div>
+          </div>
+          <span class="edit-icon">✏️</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="main-wrapper">
+      <!-- Top Gamification Bar -->
+      <header class="topbar" id="topbar">
+        <div class="topbar-left">
+          <div class="mobile-brand" onclick="App.navigate('path')">
+            <img src="assets/images/cover_mascot.png" alt="로고" />
+            <span>니하오 듀오</span>
+          </div>
+          <div class="topbar-course-badge" id="topbarCourseBadge">
+            <span>📘 고등학교 중국어 · 전 8과 완성</span>
+          </div>
+        </div>
+
+        <div class="topbar-stats">
+          <div class="stat-pill streak" title="연속 학습일">
+            <span class="stat-emoji">🔥</span>
+            <span id="statStreak">1</span>
+          </div>
+          <div class="stat-pill xp" title="누적 경험치 (XP)">
+            <span class="stat-emoji">⚡</span>
+            <span id="statXP">0</span> XP
+          </div>
+          <div class="stat-pill hearts" title="하트">
+            <span class="stat-emoji">❤️</span>
+            <span id="statHearts">5</span>
+          </div>
+          <button class="btn-submit-score" onclick="App.openSubmitModal()" title="선생님께 점수 제출">
+            📤 점수 제출
+          </button>
+        </div>
+      </header>
+
+      <!-- Dynamic View Container -->
+      <main class="main-content" id="mainContent">
+        <!-- Rendered by app.js -->
+      </main>
+    </div>
+
+    <!-- Right Info Column (Visible on wide desktop in Learning Path view) -->
+    <aside class="right-rail" id="rightRail">
+      <div class="rail-card profile-card">
+        <div class="rail-card-header">
+          <img src="assets/images/mascot_pandas.png" alt="판다" class="rail-panda" />
+          <div>
+            <h3 id="railStudentTitle">오늘도 힘차게!</h3>
+            <p id="railStudentSub">제1과 你好! 프로토타입</p>
+          </div>
+        </div>
+        <div class="quest-progress-box">
+          <div class="quest-label">
+            <span>제1과 학습 진도</span>
+            <strong id="railProgressPct">0%</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="railProgressFill" style="width:0%"></div>
+          </div>
+        </div>
+        <button class="duo-btn duo-btn-blue full-width" onclick="App.openSubmitModal()">
+          📤 교사 대시보드에 점수 제출
+        </button>
+      </div>
+
+      <div class="rail-card quest-card">
+        <h4>🎯 오늘의 학습 퀘스트</h4>
+        <ul class="quest-list" id="railQuestList"></ul>
+      </div>
+
+      <div class="rail-card tip-card">
+        <div class="tip-header">
+          <img src="assets/images/mascot_robot.png" alt="링링" class="tip-robot" />
+          <strong>AI 링링의 발음 꿀팁</strong>
+        </div>
+        <p class="tip-body">
+          원어민 남·여 성우의 <strong>표준 중국어 자연 속도</strong> 음성이 고르게 제공됩니다.
+          🐢 거북이 버튼을 누르면 성조를 천천히 다시 들을 수 있어요!
+        </p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Full-Screen Lesson Runner Overlay (Duolingo Lesson Mode) -->
+  <div class="lesson-overlay hidden" id="lessonOverlay">
+    <div class="lesson-topbar">
+      <button class="lesson-close" onclick="App.exitLesson()" title="학습 종료">✕</button>
+      <div class="lesson-progress-track">
+        <div class="lesson-progress-fill" id="lessonProgressFill" style="width:0%">
+          <div class="progress-shine"></div>
+        </div>
+      </div>
+      <div class="lesson-hearts" id="lessonHearts">❤️ 5</div>
+    </div>
+
+    <div class="lesson-body" id="lessonBody">
+      <!-- Dynamic step content -->
+    </div>
+
+    <div class="lesson-footer" id="lessonFooter">
+      <!-- Dynamic check / feedback drawer -->
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" id="mobileNav">
+    <button class="mnav-item active" data-view="path" onclick="App.navigate('path')">
+      <span>🗺️</span><small>코스</small>
+    </button>
+    <button class="mnav-item" data-view="vocab" onclick="App.navigate('vocab')">
+      <span>🃏</span><small>단어</small>
+    </button>
+    <button class="mnav-item" data-view="speech" onclick="App.navigate('speech')">
+      <span>🎙️</span><small>발음</small>
+    </button>
+    <button class="mnav-item" data-view="workbook" onclick="App.navigate('workbook')">
+      <span>✍️</span><small>쓰기</small>
+    </button>
+    <button class="mnav-item" data-view="teacher" onclick="App.navigate('teacher')">
+      <span>👩‍🏫</span><small>교사</small>
+    </button>
+  </nav>
+
+  <!-- Modal Root -->
+  <div class="modal-backdrop hidden" id="modalBackdrop" onclick="if(event.target===this) App.closeModal()">
+    <div class="modal-dialog" id="modalDialog"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/units_2_4.js"></script>
+  <script src="js/units_5_8.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/pronunciation.js"></script>
+  <script src="js/matchgame.js"></script>
+  <script src="js/workbook.js"></script>
+  <script src="js/teacher.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
